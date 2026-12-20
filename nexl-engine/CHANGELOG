@@ -1,0 +1,75 @@
+3.0.0 | 07-OCT-2018
+===================
+    - improved and simplified nexl source API
+    - allowed logger to being set up externally
+    - added nexl.print() function
+    - restricted root directory with [basePath] param
+    - fixed [~V] action
+
+2.3.8 | 09-SEP-2017
+===================
+    - updated project author name ( Yevgeny Sergeyev -> Liam Ray )
+    - added charCodeAt() nexl function to retrieve character code at specified position in string
+
+2.3.7 | 04-AUG-2017
+===================
+    - fixed logging timezone bug
+
+2.3.5 | 01-AUG-2017
+===================
+    - added nexl.addInitFunc([priority,] func) function
+
+2.3.0 | 21-JUL-2017
+===================
+    - all functions and primitives under Math object can be used without Math prefix
+    - added assign variables action = .Now it's possible to assign and override variables inside nexl expressions
+    - added separator action ;
+    - added inverted object property resolution action %
+    - added !CL clone action to clone array and object instances
+    - nexl.functions.system moved to nexl.funcs ( nexl.functions.system is left for backward compatibility )
+    - nexl.functions.user moved to nexl.usr ( nexl.functions.user is left for backward compatibility )
+    - inc() function renamed to add() ( add() function is left for backward compatibility )
+    - dec() function renamed to sub() ( dec() function is left for backward compatibility )
+    - add(), sub(), div(), mult(), mod() functions now can accept multiple arguments
+    - added keyVals() nexl function to resolve key+value pairs from object
+    - added concat() nexl function to concat primitives, array and objects. Function accepts multiple arguments
+    - added updAt(), insAt(), delAt() nexl function to update/insert/delete array elements and strings
+    - added keys() and vals() nexl functions to retrieve keys and values from object at specified level
+    - added obj() and arr() nexl functions to create objects and array from multiple arguments
+    - setObjKey() function renamed to setKey()
+    - setObjVal() function renamed to setVal()
+    - fixed nexl expressions deep resolution bug ( affects to iterations )
+    - fixed bug in ^S action. Expression deep resolution was missed
+    - fixed bug in !U action for arrays. Undefined value was eliminated instead just be undefined
+    - fixed arrays and objects resolution bug ( every time was created a new instance of arrays and objects )
+    - undefined operations is renamed to miscellaneous operations
+    - improved logs at silly level
+    - added nexl.init which is nexl expression or function to be evaluated before nexl engine evaluates your expression
+    - added nexl.set(key, val) nexl API function to change variable values in nexl source at runtime ( for each request separately )
+    - added nexl.get(key, val) nexl API function to retrieve variable values in nexl source at runtime ( for each request separately )
+
+2.2.1 | 26-MAY-2017
+===================
+    - updated release date
+
+2.2.0 | 26-MAY-2017
+===================
+    - implemented iteration over array elements and object fields in nexl expression as []
+    - added new virtual variables to access iteration session : _item_, _index_, _key_, _value_
+    - extended + action to concat strings
+    - added stringify action ^S
+    - added new nexl functions : setObjKey(), setObjVal(), isEq(), isGT(), isLT(), isGE(), isLE(), isNan(), ifEq(), ifGT(), ifLT(), ifGE(), ifLE(), ifNaN(), isMatch(), ifMatch(), ifMatchEx(), ifNMatch(), ifNMatchEx(), ifNContains(), ifNEquals(), ifNEq(), ifNBool(), ifNStr(), ifNNum(), ifNNull(), ifNUndefined(), ifNNaN(), ifNPrimitive(), ifNArray(), ifNObject(), inc(), dec(), div(), mult(), mod()
+    - improved include directive behaviour. Now it includes a source at its place and not globally
+    - fixed "include same nexl source" bug
+    - added more logs for debug level
+    - improved error messages related to nexl source files
+    - added short names for :undefined and :null nexl type -> :u and :n
+
+2.1.0 | 29-APR-2017
+===================
+    - added log management support to produce log file(s), control log levels and roll log file by size
+
+
+2.0.5 | 01-APR-2017
+===================
+    - 2.x version is released

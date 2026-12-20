@@ -77,6 +77,22 @@ module.exports.push({
 
 module.exports.push({
 	request: {
+		source: '/expressions-test/jq-source.json',
+		args: {
+			engine: 'jq',
+			query: '.users[] | select(.active) | {name}'
+		}
+	},
+
+	result: {
+		expectedHeader: 'application/json; charset=utf-8',
+		expectedStatusCode: 200,
+		expectedResult: '[{"name":"Ada"},{"name":"Grace"}]'
+	}
+});
+
+module.exports.push({
+	request: {
 		source: '/expressions-test/file1.js',
 		args: {
 			expression: '${HOSTS.APP_SERVER_INTERFACES.PROD~K}'

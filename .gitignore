@@ -7,6 +7,11 @@
 
 # dependencies
 /node_modules
+/nexl-engine/node_modules
+
+# inner git repo of the imported nexl-engine
+/nexl-engine/.git
+/nexl-engine/.git/
 
 # IDEs and editors
 /.idea
