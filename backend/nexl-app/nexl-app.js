@@ -8,6 +8,7 @@ const session = require('express-session');
 const util = require('util');
 const figlet = require('figlet');
 const CronJob = require('cron').CronJob;
+const nexlEngine = require('nexl-engine');
 
 const confMgmt = require('../api/conf-mgmt');
 const confConsts = require('../common/conf-constants');
@@ -262,6 +263,7 @@ function start() {
 	return Promise.resolve()
 		.then(confMgmt.createStorageDirIfNeeded)
 		.then(storageUtils.cacheStorageFiles)
+		.then(nexlEngine.init)
 		.then(startHTTPServer)
 		.then(startHTTPSServer)
 		.then(storageUtils.scheduleAutoamticBackup)
