@@ -28,24 +28,26 @@ function test(file, varName, newValue) {
 
 /////////////////////////////////////////////////////////////////////////////////////////
 
-// empty file
-test(emptyFile, 'boolItem', false);
-test(emptyFile, 'stam', {name: 'Ray', age: 999});
-test(emptyFile, 'makeUrls', 1);
-test(emptyFile, 'WS', ['hello', 'world']);
+nexlEngine.init().then(function () {
+	// empty file
+	test(emptyFile, 'boolItem', false);
+	test(emptyFile, 'stam', {name: 'Ray', age: 999});
+	test(emptyFile, 'makeUrls', 1);
+	test(emptyFile, 'WS', ['hello', 'world']);
 
-// expressions file
-test(customFile, 'a', 99);
-test(customFile, 'boolItem', false);
-test(customFile, 'stam', {name: 'Ray', age: 999});
-test(customFile, 'makeUrls', 1);
-test(customFile, 'WS', ['hello', 'world']);
+	// expressions file
+	test(customFile, 'a', 99);
+	test(customFile, 'boolItem', false);
+	test(customFile, 'stam', {name: 'Ray', age: 999});
+	test(customFile, 'makeUrls', 1);
+	test(customFile, 'WS', ['hello', 'world']);
 
-// custom file
-test(expressionFile, 'boolItem', false);
-test(expressionFile, 'stam', {name: 'Ray', age: 999});
-test(expressionFile, 'makeUrls', 1);
-test(expressionFile, 'WS', ['hello', 'world']);
+	// custom file
+	test(expressionFile, 'boolItem', false);
+	test(expressionFile, 'stam', {name: 'Ray', age: 999});
+	test(expressionFile, 'makeUrls', 1);
+	test(expressionFile, 'WS', ['hello', 'world']);
 
-/////////////////////////////////////////////////////////////////////////////////////////
-console.log('ALL TESTS ARE PASSED !!!');
+	/////////////////////////////////////////////////////////////////////////////////////////
+	console.log('ALL TESTS ARE PASSED !!!');
+});

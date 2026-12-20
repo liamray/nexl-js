@@ -1,7 +1,7 @@
 /**************************************************************************************
  quickjs-sandbox
 
- Runs nexl JavaScript sources inside a QuickJS ( WebAssembly ) interpreter instead of vm2.
+ Runs nexl JavaScript sources inside a QuickJS ( WebAssembly ) interpreter.
 
  The sandbox has no access to Node.js : the only way out is a single host bridge which can
  call functions that were explicitly handed over ( the nexl API and nexl system functions ).
@@ -12,7 +12,7 @@
  - values are copied across the boundary, functions become proxies in both directions
  - functions defined in the source stay inside QuickJS and are called on demand
 
- Known differences from vm2 :
+ Differences from the previous vm2 based sandbox :
  - objects are copies, they are not shared between the host and the sandbox
  - functions called from the host see the global variables of the sandbox, not the host context
  - prototypes ( class instances ), symbols and non enumerable properties are not transferred

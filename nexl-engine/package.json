@@ -1,7 +1,7 @@
 {
   "name": "nexl-engine",
   "version": "3.4.0",
-  "description": "The core module of nexl ( nexl-js ) package for parsing and executing nexl expressions. Based on vm2 sandbox.",
+  "description": "The core module of nexl ( nexl-js ) package for parsing and executing nexl expressions. Based on QuickJS ( WebAssembly ) sandbox.",
   "main": "nexl-engine/nexl-engine.js",
   "scripts": {
     "test": "cd tests && node nexl-engine-tests.js && node jq-tests.js"
@@ -54,7 +54,6 @@
     "quickjs-emscripten": "^0.32.0",
     "regex-escape": "^3.4.9",
     "util": "^0.10.3",
-    "vm2": "3.9.1",
     "winston": "2.4.4",
     "yamljs": "0.3.0"
   }

@@ -13,22 +13,13 @@ const nexlSourceUtils = require('./nexl-source-utils');
 const nexlSystemFuncs = require('./nexl-functoins');
 const j79 = require('j79-utils');
 const deepMerge = require('deepmerge');
-const vm2 = require('vm2');
+const quickJsSandbox = require('./sandbox/quickjs-sandbox');
 const util = require('util');
 var logger = require('./logger').logger();
 
-// the JavaScript sandbox is vm2 by default. Set the NEXL_SANDBOX=quickjs environment variable to run nexl sources in QuickJS ( WebAssembly )
-function isQuickJsSandbox() {
-	return process.env.NEXL_SANDBOX === 'quickjs';
-}
-
-function getQuickJsSandbox() {
-	return require('./sandbox/quickjs-sandbox');
-}
-
-// must be awaited once before the first nexlize() call when the QuickJS sandbox is used
+// must be awaited once before the first nexlize() call. Loads the QuickJS ( WebAssembly ) sandbox which runs nexl sources
 function initSandbox() {
-	return isQuickJsSandbox() ? getQuickJsSandbox().init() : Promise.resolve();
+	return quickJsSandbox.init();
 }
 
 const SPECIAL_CHARS_MAP = {
@@ -170,32 +161,14 @@ function embedNexlSource2Context(context, nexlSource, session) {
 	// assembling source code from JavaScript files
 	var sourceCode = nexlSourceUtils.assembleSourceCode(nexlSource);
 
-	if (isQuickJsSandbox()) {
-		try {
-			var quickJsSession = getQuickJsSandbox().createSession(context, sourceCode);
-		} catch (e) {
-			throw e && e.isUserCodeError ? "Got a problem with a JavaScript file : " + e.message : e;
-		}
-
-		session.dispose = quickJsSession.dispose;
-		return quickJsSession.context;
-	}
-
-	var theVM = new vm2.VM({
-		sandbox: context,
-		timeout: 1000,
-		eval: false,
-		wasm: false
-	});
-
 	try {
-		// assigning source code to context
-		theVM.run(sourceCode);
+		var sandboxSession = quickJsSandbox.createSession(context, sourceCode);
 	} catch (e) {
-		throw "Got a problem with a JavaScript file : " + e;
+		throw e && e.isUserCodeError ? "Got a problem with a JavaScript file : " + e.message : e;
 	}
 
-	return theVM.run('this');
+	session.dispose = sandboxSession.dispose;
+	return sandboxSession.context;
 }
 
 function postInitContext(contextWrapper, nexlEngine, externalArgs) {
@@ -501,6 +474,7 @@ function setReadOnlyProperty(obj, key, value) {
 
 function reloadLoggerInstance() {
 	logger = require('./logger').logger();
+	quickJsSandbox.reloadLoggerInstance();
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

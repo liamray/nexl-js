@@ -1611,7 +1611,7 @@ module.exports.nexlize = function (nexlSource, item, externalArgs) {
 
 module.exports.nexlizeJq = nexlJq.nexlizeJq;
 
-// resolves when the JavaScript sandbox is ready. Must be awaited once before nexlize() if NEXL_SANDBOX=quickjs is used
+// resolves when the JavaScript sandbox is ready. Must be awaited once before the first nexlize() call
 module.exports.init = nexlEngineUtils.initSandbox;
 
 // meta data parser

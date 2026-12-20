@@ -10,7 +10,8 @@ var externalArgs = {
 	}
 };
 
-var result;
-result = ne.nexlize(nexlSource, '${arr1[]${_index_}}', externalArgs);
-console.log(result);
-console.log('\ntype = ' + j79.getType(result));
+ne.init().then(function () {
+	var result = ne.nexlize(nexlSource, '${arr1[]${_index_}}', externalArgs);
+	console.log(result);
+	console.log('\ntype = ' + j79.getType(result));
+});
