@@ -1583,25 +1583,36 @@ module.exports.nexlize = function (nexlSource, item, externalArgs) {
 	}
 
 	// creating context
-	var context = nexlEngineUtils.createContext(nexlSource, externalArgs, NexlEngine);
+	var session = {};
+	var context = nexlEngineUtils.createContext(nexlSource, externalArgs, NexlEngine, session);
 
-	// replacing \n and \t with their real ASCII code
-	var item2Process = nexlEngineUtils.replaceSpecialChars(item);
+	try {
+		// replacing \n and \t with their real ASCII code
+		var item2Process = nexlEngineUtils.replaceSpecialChars(item);
 
-	// should item be evaluated to undefined if it contains undefined variables ?
-	var isEvaluateToUndefined = nexlEngineUtils.hasEvaluateToUndefinedFlag(context);
+		// should item be evaluated to undefined if it contains undefined variables ?
+		var isEvaluateToUndefined = nexlEngineUtils.hasEvaluateToUndefinedFlag(context);
 
-	// is item not specified, using a default nexl expression
-	if (item2Process === undefined) {
-		item2Process = context.nexl.defaultExpression;
-		logger.debug('applying defaultExpression for item which was undefined. [defaultExpression=%s]', item2Process);
+		// is item not specified, using a default nexl expression
+		if (item2Process === undefined) {
+			item2Process = context.nexl.defaultExpression;
+			logger.debug('applying defaultExpression for item which was undefined. [defaultExpression=%s]', item2Process);
+		}
+
+		// running nexl engine
+		return new NexlEngine(context, isEvaluateToUndefined).processItem(item2Process);
+	} finally {
+		// releases the JavaScript sandbox resources if any
+		if (session.dispose) {
+			session.dispose();
+		}
 	}
-
-	// running nexl engine
-	return new NexlEngine(context, isEvaluateToUndefined).processItem(item2Process);
 };
 
 module.exports.nexlizeJq = nexlJq.nexlizeJq;
+
+// resolves when the JavaScript sandbox is ready. Must be awaited once before nexlize() if NEXL_SANDBOX=quickjs is used
+module.exports.init = nexlEngineUtils.initSandbox;
 
 // meta data parser
 module.exports.parseMD = mdParser.parseMD;

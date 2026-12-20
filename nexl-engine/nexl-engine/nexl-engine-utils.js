@@ -17,6 +17,20 @@ const vm2 = require('vm2');
 const util = require('util');
 var logger = require('./logger').logger();
 
+// the JavaScript sandbox is vm2 by default. Set the NEXL_SANDBOX=quickjs environment variable to run nexl sources in QuickJS ( WebAssembly )
+function isQuickJsSandbox() {
+	return process.env.NEXL_SANDBOX === 'quickjs';
+}
+
+function getQuickJsSandbox() {
+	return require('./sandbox/quickjs-sandbox');
+}
+
+// must be awaited once before the first nexlize() call when the QuickJS sandbox is used
+function initSandbox() {
+	return isQuickJsSandbox() ? getQuickJsSandbox().init() : Promise.resolve();
+}
+
 const SPECIAL_CHARS_MAP = {
 	'\\n': '\n',
 	'\\t': '\t'
@@ -152,9 +166,20 @@ function attachNexlObject(contextWrapper, externalArgs, nexlEngine) {
 	return contextWrapper;
 }
 
-function embedNexlSource2Context(context, nexlSource) {
+function embedNexlSource2Context(context, nexlSource, session) {
 	// assembling source code from JavaScript files
 	var sourceCode = nexlSourceUtils.assembleSourceCode(nexlSource);
+
+	if (isQuickJsSandbox()) {
+		try {
+			var quickJsSession = getQuickJsSandbox().createSession(context, sourceCode);
+		} catch (e) {
+			throw e && e.isUserCodeError ? "Got a problem with a JavaScript file : " + e.message : e;
+		}
+
+		session.dispose = quickJsSession.dispose;
+		return quickJsSession.context;
+	}
 
 	var theVM = new vm2.VM({
 		sandbox: context,
@@ -206,11 +231,21 @@ function postInitContext(contextWrapper, nexlEngine, externalArgs) {
 	return contextWrapper.context;
 }
 
-function createContext(nexlSource, externalArgs, nexlEngine) {
+// session is an optional object which receives a dispose() function when the sandbox holds resources to release
+function createContext(nexlSource, externalArgs, nexlEngine, session) {
+	session = session || {};
 	var contextWrapper = createContextWrapper();
 	attachNexlObject(contextWrapper, externalArgs, nexlEngine);
-	contextWrapper.context = embedNexlSource2Context(contextWrapper.context, nexlSource);
-	return postInitContext(contextWrapper, nexlEngine, externalArgs);
+	contextWrapper.context = embedNexlSource2Context(contextWrapper.context, nexlSource, session);
+
+	try {
+		return postInitContext(contextWrapper, nexlEngine, externalArgs);
+	} catch (e) {
+		if (session.dispose) {
+			session.dispose();
+		}
+		throw e;
+	}
 }
 
 /////////////////////////////////////////////////////////////////////////////////////
@@ -478,6 +513,7 @@ module.exports.handleArgs = handleArgs;
 module.exports.cast = cast;
 module.exports.deepMergeInner = deepMergeInner;
 module.exports.createContext = createContext;
+module.exports.initSandbox = initSandbox;
 module.exports.replaceSpecialChars = replaceSpecialChars;
 module.exports.setReadOnlyProperty = setReadOnlyProperty;
 module.exports.reloadLoggerInstance = reloadLoggerInstance;

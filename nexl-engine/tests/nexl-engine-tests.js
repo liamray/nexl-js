@@ -101,4 +101,4 @@ function start() {
 	console.log(util.format('\n\n****************************************************************\n%s\n****************************************************************', msg));
 }
 
-start();
+Promise.resolve(nexlEngine.init()).then(start);
