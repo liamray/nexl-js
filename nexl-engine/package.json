@@ -44,7 +44,7 @@
     "url": "https://github.com/liamray/nexl-engine.git"
   },
   "engines": {
-    "node": ">=6.0"
+    "node": ">=22"
   },
   "dependencies": {
     "acorn": "^7.1.1",

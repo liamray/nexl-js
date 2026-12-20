@@ -50,7 +50,7 @@
     "site"
   ],
   "engines": {
-    "node": ">=6.0"
+    "node": ">=22"
   },
   "dependencies": {
     "archiver": "^3.1.1",

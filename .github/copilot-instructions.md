@@ -17,10 +17,9 @@ General working principles
 - If the codebase already has a clear pattern, follow it instead of introducing a new architecture unnecessarily.
 
 Core constraints
-- Do not upgrade Angular, Node.js, or other libraries by default.
-- Consider version or dependency changes only with care, and only when clearly necessary.
-- Prefer implementation approaches that work with the current stack.
-- Do not rewrite the custom expression engine unless explicitly asked.
+- Updating or upgrading any needed npm packages is allowed. Ask the user before making a major change (for example a major version bump of a framework, runtime, or core dependency, or replacing a library). Keep each upgrade in its own commit.
+- Prefer implementation approaches that work with the target stack.
+- The nexl-engine lives in the nexl-engine/ folder of this repository. Keep the legacy expression evaluator behavior and its public API (nexlize, handleArgs, etc.) compatible; the jq-style evaluator is a separate, opt-in path.
 - Do not introduce breaking API changes unless explicitly requested.
 - Do not run tests unless explicitly asked.
 - Do not create tests unless explicitly asked.
