@@ -62,12 +62,12 @@ router.post(restUrls.PERMISSIONS.URLS.SAVE_PERMISSIONS, function (req, res, next
 //////////////////////////////////////////////////////////////////////////////
 // undeclared routes
 //////////////////////////////////////////////////////////////////////////////
-router.post('/*', function (req, res) {
+router.post('/{*splat}', function (req, res) {
 	logger.log.error(`Unknown route [${req.baseUrl}]`);
 	security.sendError(res, `Unknown route`, 404);
 });
 
-router.get('/*', function (req, res) {
+router.get('/{*splat}', function (req, res) {
 	logger.log.error(`Unknown route [${req.baseUrl}]`);
 	security.sendError(res, `Unknown route`, 404);
 });

@@ -56,6 +56,8 @@ function printWelcomeMessage() {
 
 function create(interceptors) {
 	nexlApp = express();
+	// express 5 defaults to the simple query parser, keeping the express 4 behavior
+	nexlApp.set('query parser', 'extended');
 
 	( interceptors || [] ).forEach(item => {
 		nexlApp.use(item);
@@ -76,6 +78,13 @@ function create(interceptors) {
 
 	nexlApp.use(bodyParser.json());
 	nexlApp.use(bodyParser.urlencoded({extended: false}));
+	// express 5 leaves req.body undefined when the request has no parsable body
+	nexlApp.use((req, res, next) => {
+		if (req.body === undefined) {
+			req.body = {};
+		}
+		next();
+	});
 	nexlApp.use(cookieParser());
 
 	// auth interceptor

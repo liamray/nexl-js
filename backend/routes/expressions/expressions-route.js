@@ -15,13 +15,15 @@ const diConsts = require('../../common/data-interchange-constants');
 const JSONP_FUNC = 'nexl-jsonp-func-name';
 
 function resolveGetParams(req) {
-	const expression = req.query.expression;
-	delete req.query['expression'];
-	const engine = req.query.engine === 'jq' ? req.query.engine : undefined;
-	const query = engine ? req.query.query : undefined;
+	// req.query is a getter in express 5, working on a copy
+	const reqQuery = Object.assign({}, req.query);
+	const expression = reqQuery.expression;
+	delete reqQuery['expression'];
+	const engine = reqQuery.engine === 'jq' ? reqQuery.engine : undefined;
+	const query = engine ? reqQuery.query : undefined;
 	if (engine) {
-		delete req.query['engine'];
-		delete req.query['query'];
+		delete reqQuery['engine'];
+		delete reqQuery['query'];
 	}
 
 	// no content in GET request
@@ -30,7 +32,7 @@ function resolveGetParams(req) {
 		expression: expression,
 		engine: engine,
 		query: query,
-		args: req.query
+		args: reqQuery
 	};
 }
 
@@ -211,7 +213,7 @@ function nexlize(httpParams, req, res) {
 	logger.log.debug(`Evaluated nexl expression by [${username}]`);
 }
 
-router.get('/*', function (req, res) {
+router.get('/{*splat}', function (req, res) {
 	const username = security.getLoggedInUsername(req);
 
 	logger.log.debug(`Going to evaluate nexl expression by [${username}] user ( GET request )`);
@@ -227,7 +229,7 @@ router.get('/*', function (req, res) {
 	nexlize(httpParams, req, res);
 });
 
-router.post('/*', function (req, res) {
+router.post('/{*splat}', function (req, res) {
 	const username = security.getLoggedInUsername(req);
 
 	logger.log.debug(`Going to evaluate nexl expression by [${username}] user ( POST request )`);
