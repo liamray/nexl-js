@@ -4,7 +4,7 @@ import {UtilsService} from "../../../services/utils.service";
 import jqxGrid = jqwidgets.jqxGrid;
 
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-admins',
   templateUrl: './admins.component.html',
   styleUrls: ['./admins.component.css']

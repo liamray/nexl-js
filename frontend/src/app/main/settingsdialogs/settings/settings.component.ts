@@ -10,7 +10,7 @@ import {ICONS} from "../../misc/messagebox/messagebox.component";
 import {jqxInputComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxinput";
 import jqxValidator = jqwidgets.jqxValidator;
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']

@@ -8,17 +8,21 @@ const security = require('./security');
 const confMgmt = require('./conf-mgmt');
 const confConsts = require('../common/conf-constants');
 
-const generalLog = new (winston.Logger)({
+const logFormat = winston.format.combine(
+	winston.format.splat(),
+	winston.format.printf(logFormatter)
+);
+
+const generalLog = winston.createLogger({
 	level: 'info',
-	transports: [
-		new (winston.transports.Console)({
-			formatter: logFormatter
-		})
-	]
+	format: logFormat,
+	transports: [new winston.transports.Console()]
 });
 
-function logFormatter(options) {
-	return j79.rawNowISODate() + ' [' + options.level.toUpperCase() + '] ' + (options.message ? options.message : '');
+let fileTransport = null;
+
+function logFormatter(info) {
+	return j79.rawNowISODate() + ' [' + info.level.toUpperCase() + '] ' + (info.message ? info.message : '');
 }
 
 function configureLoggers() {
@@ -32,19 +36,19 @@ function configureLoggers() {
 }
 
 function initInner(settings, logFileLocation) {
-	// removing file transports
-	if (generalLog.transports['file']) {
-		generalLog.remove(winston.transports.File);
+	// removing file transport
+	if (fileTransport) {
+		generalLog.remove(fileTransport);
+		fileTransport.close();
 	}
 	// adding file transport for general
-	generalLog.add(winston.transports.File, {
+	fileTransport = new winston.transports.File({
 		filename: path.join(logFileLocation, 'nexl.log'),
-		formatter: logFormatter,
-		json: false,
 		tailable: settings[confConsts.SETTINGS.LOG_ROTATE_FILE_SIZE] > 0,
 		maxsize: settings[confConsts.SETTINGS.LOG_ROTATE_FILE_SIZE] * 1024,
 		maxFiles: settings[confConsts.SETTINGS.LOG_ROTATE_FILES_COUNT]
 	});
+	generalLog.add(fileTransport);
 
 	// setting up level
 	generalLog.level = settings[confConsts.SETTINGS.LOG_LEVEL];
@@ -61,7 +65,7 @@ function isLogLevel(level) {
 }
 
 function getAvailLevels() {
-	return Object.keys(winston.levels);
+	return Object.keys(winston.config.npm.levels);
 }
 
 generalLog.importantMessage = function () {
@@ -83,7 +87,7 @@ function loggerInterceptor(req, res, next) {
 // --------------------------------------------------------------------------------
 module.exports.configureLoggers = configureLoggers;
 module.exports.log = generalLog;
-module.exports.LEVELS = Object.keys(winston.levels);
+module.exports.LEVELS = Object.keys(winston.config.npm.levels);
 module.exports.isLogLevel = isLogLevel;
 module.exports.getAvailLevels = getAvailLevels;
 module.exports.loggerInterceptor = loggerInterceptor;

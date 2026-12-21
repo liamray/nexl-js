@@ -1,7 +1,7 @@
 import {Component} from "@angular/core";
 import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-nexl-logo',
   templateUrl: './nexl-logo.component.html',
   styleUrls: ['./nexl-logo.component.css']

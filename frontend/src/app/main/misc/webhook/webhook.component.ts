@@ -15,7 +15,7 @@ export const ICONS = {
   ERROR: {icon: 'msgBoxErrorIcon', title: 'Error'},
 };
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-webhook',
   templateUrl: './webhook.component.html',
   styleUrls: ['./webhook.component.css']

@@ -4,7 +4,7 @@ import {jqxButtonComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxbutt
 import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {UtilsService} from "../../services/utils.service";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-about',
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']

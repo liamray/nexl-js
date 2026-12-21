@@ -4,7 +4,7 @@ import {jqxInputComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxinput
 import {GlobalComponentsService} from "../../services/global-components.service";
 import {jqxButtonComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxbuttons";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-inputbox',
   templateUrl: './inputbox.component.html',
   styleUrls: ['./inputbox.component.css']

@@ -27,7 +27,7 @@ function zipFolder(srcFolders, zipFilePath) {
 		.then(() => {
 			return new Promise((resolve, reject) => {
 				const output = fs.createWriteStream(zipFilePath);
-				const zipArchive = archiver('zip');
+				const zipArchive = new archiver.ZipArchive();
 
 				zipArchive.on('error', function (err) {
 					reject(err);

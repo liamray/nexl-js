@@ -2,7 +2,7 @@ const path = require('path');
 const fsx = require('./fsx');
 const fse = require('fs-extra');
 const j79 = require('j79-utils');
-const osHomeDir = require('os-homedir');
+const osHomeDir = require('os').homedir;
 
 const version = require('./../../package.json').version;
 

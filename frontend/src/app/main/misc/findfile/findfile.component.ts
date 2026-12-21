@@ -5,7 +5,7 @@ import {jqxButtonComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxbutt
 import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {jqxComboBoxComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxcombobox";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-findfile',
   templateUrl: './findfile.component.html',
   styleUrls: ['./findfile.component.css']

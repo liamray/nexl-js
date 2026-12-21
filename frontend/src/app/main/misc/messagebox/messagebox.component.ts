@@ -10,7 +10,7 @@ export const ICONS = {
   ERROR: {icon: 'msgBoxErrorIcon', title: 'Error'},
 };
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-messagebox',
   templateUrl: './messagebox.component.html',
   styleUrls: ['./messagebox.component.css']

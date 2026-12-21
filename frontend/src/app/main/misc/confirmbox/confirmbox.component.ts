@@ -4,7 +4,7 @@ import {GlobalComponentsService} from "../../services/global-components.service"
 import {jqxButtonComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxbuttons";
 import {jqxCheckBoxComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxcheckbox";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-confirmbox',
   templateUrl: './confirmbox.component.html',
   styleUrls: ['./confirmbox.component.css']

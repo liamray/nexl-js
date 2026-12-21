@@ -8,7 +8,7 @@ import {HttpRequestService} from "../../services/http.requests.service";
 import {jqxCheckBoxComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxcheckbox";
 import {ICONS} from "../messagebox/messagebox.component";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-findinfiles',
   templateUrl: './findinfiles.component.html',
   styleUrls: ['./findinfiles.component.css']

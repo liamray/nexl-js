@@ -6,7 +6,7 @@ import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 const NEXL_QUICK_START = 'https://www.youtube.com/embed/_xQOzdXt35E';
 const NEXL_QUICK_START_AUTOPLAY = NEXL_QUICK_START + '?autoplay=1';
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-quickstart',
   templateUrl: './quickstart.component.html',
   styleUrls: ['./quickstart.component.css']

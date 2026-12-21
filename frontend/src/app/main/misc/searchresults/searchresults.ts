@@ -6,7 +6,7 @@ import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {jqxInputComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxinput";
 import {jqxTreeComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxtree";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-searchresults',
   templateUrl: './searchresults.component.html',
   styleUrls: ['./searchresults.component.css']
