@@ -54,7 +54,7 @@
     "quickjs-emscripten": "^0.32.0",
     "regex-escape": "^3.4.9",
     "util": "^0.10.3",
-    "winston": "2.4.4",
+    "winston": "^3.19.0",
     "yamljs": "0.3.0"
   }
 }

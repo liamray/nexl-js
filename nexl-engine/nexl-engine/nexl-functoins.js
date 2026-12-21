@@ -36,7 +36,7 @@ function concatPrimitives(arguments) {
 		var item = arguments[index];
 
 		if (!j79.isPrimitive(item)) {
-			j79.winston.debug('Skipping non-primitive value in concat() function');
+			require('./logger').logger().debug('Skipping non-primitive value in concat() function');
 			continue;
 		}
 
@@ -71,7 +71,7 @@ function concatObjects(arguments) {
 		var item = arguments[index];
 
 		if (!j79.isObject(item)) {
-			j79.winston.debug('Skipping non-object value in concat() function');
+			require('./logger').logger().debug('Skipping non-object value in concat() function');
 			continue;
 		}
 
@@ -163,13 +163,13 @@ nexlFuncs.delAt = function (arrOrStr, index, cnt) {
 
 nexlFuncs.keyVals = function (obj, key) {
 	if (!j79.isObject(obj)) {
-		j79.winston.debug('The keyVal() function is not applicable because first parameter is not an object. Skipping...');
+		require('./logger').logger().debug('The keyVal() function is not applicable because first parameter is not an object. Skipping...');
 		return obj;
 	}
 
 	// validating key. it must be either primitive or array
 	if (!j79.isPrimitive(key) && !j79.isArray(key)) {
-		j79.winston.debug('The keyVal() function is not applicable because second parameter must be a primitive or array, but got a parameters of [%s] type', j79.getType(key));
+		require('./logger').logger().debug('The keyVal() function is not applicable because second parameter must be a primitive or array, but got a parameters of [%s] type', j79.getType(key));
 		return undefined;
 	}
 

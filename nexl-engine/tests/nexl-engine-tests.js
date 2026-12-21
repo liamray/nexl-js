@@ -4,7 +4,7 @@ const util = require('util');
 const j79 = require('j79-utils');
 const assert = require('assert');
 const expressions = require('./test-cases');
-const winston = j79.winston;
+const winston = require('../nexl-engine/logger').logger();
 
 // nexl source file
 var nexlSourceDefault = {filePath: 'nexl-sources/nexl-source1.js'};
