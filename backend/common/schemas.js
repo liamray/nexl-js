@@ -1,6 +1,6 @@
 const j79 = require('j79-utils');
 const path = require('path');
-const CronJob = require('cron').CronJob;
+const CronTime = require('cron').CronTime;
 
 const confConsts = require('./conf-constants');
 const securityConsts = require('../common/security-constants');
@@ -213,7 +213,7 @@ SCHEMAS[confConsts.CONF_FILES.SETTINGS][confConsts.SETTINGS.AUTOMATIC_BACKUP_CRO
 	}
 
 	try {
-		new CronJob('0 ' + val);
+		new CronTime('0 ' + val);
 	} catch (e) {
 		return invalid('Bad cron expression');
 	}

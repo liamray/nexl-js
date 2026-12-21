@@ -1,4 +1,4 @@
-const uuidv4 = require('uuid/v4');
+const uuidv4 = require('crypto').randomUUID;
 const base64 = require('base-64');
 
 const confMgmt = require('./conf-mgmt');

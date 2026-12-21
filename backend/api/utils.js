@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const uuidv4 = require('uuid/v4');
+const uuidv4 = require('crypto').randomUUID;
 const j79 = require('j79-utils');
 const commonUtils = require('../common/common-utils');
 

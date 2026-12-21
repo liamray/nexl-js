@@ -459,8 +459,11 @@ function scheduleAutoamticBackup() {
 	try {
 		logger.log.info(`Scheduling an automatic backup according to the [${cronExpression}] cron expression to the [${destDir}] directory`);
 
-		job = new CronJob('0 ' + cronExpression, function () {
-			makeABackup();
+		job = CronJob.from({
+			cronTime: '0 ' + cronExpression,
+			onTick: function () {
+				makeABackup();
+			}
 		});
 		job.start();
 	} catch (e) {
