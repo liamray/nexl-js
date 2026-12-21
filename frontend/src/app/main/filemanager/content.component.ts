@@ -15,7 +15,7 @@ const HORIZONTAL_DEF_VAL = [
 ];
 
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-content',
   templateUrl: './content.component.html',
   styleUrls: ['./content.component.css']

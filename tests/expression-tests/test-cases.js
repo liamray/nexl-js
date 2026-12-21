@@ -41,7 +41,7 @@ module.exports.push({
 	result: {
 		expectedHeader: 'text/html; charset=utf-8',
 		expectedStatusCode: 500,
-		expectedResult: 'The [file1.js] file doesn\'t exist and cannot be included'
+		expectedResult: 'The [file1.js] file doesn\'t exist'
 	}
 });
 
@@ -177,7 +177,7 @@ module.exports.push({
 	result: {
 		expectedHeader: 'text/html; charset=utf-8',
 		expectedStatusCode: 500,
-		expectedResult: ' The [${*}] expression calculated as [undefined] value but has a [*] mandatory value validator'
+		expectedResult: 'The [${*}] expression calculated as [undefined] value but has a [*] mandatory value validator'
 	}
 });
 

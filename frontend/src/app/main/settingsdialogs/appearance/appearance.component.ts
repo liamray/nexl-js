@@ -7,7 +7,7 @@ import {jqxInputComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxinput
 import {AppearanceService, THEMES} from "../../services/appearance.service";
 import {jqxCheckBoxComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxcheckbox";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-appearance',
   templateUrl: './appearance.component.html',
   styleUrls: ['./appearance.component.css']

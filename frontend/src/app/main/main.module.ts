@@ -78,29 +78,6 @@ import {HttpRequestsComponent} from "./misc/httprequests/httprequests";
 
 @NgModule({
   declarations: [
-    jqxMenuComponent,
-    jqxNavigationBarComponent,
-    jqxTreeComponent,
-    jqxExpanderComponent,
-    jqxTabsComponent,
-    jqxSplitterComponent,
-    jqxComboBoxComponent,
-    jqxButtonComponent,
-    jqxTooltipComponent,
-    jqxWindowComponent,
-    jqxGridComponent,
-    jqxRibbonComponent,
-    jqxLoaderComponent,
-    jqxInputComponent,
-    jqxDropDownListComponent,
-    jqxNumberInputComponent,
-    jqxValidatorComponent,
-    jqxCheckBoxComponent,
-    jqxPasswordInputComponent,
-    jqxListBoxComponent,
-    jqxPanelComponent,
-    jqxToggleButtonComponent,
-
     HeaderComponent,
     NexlLogoComponent,
     MainMenuComponent,
@@ -142,7 +119,29 @@ import {HttpRequestsComponent} from "./misc/httprequests/httprequests";
   imports: [
     HttpClientModule,
     BrowserModule,
-    FormsModule
+    FormsModule,
+    jqxMenuComponent,
+    jqxNavigationBarComponent,
+    jqxTreeComponent,
+    jqxExpanderComponent,
+    jqxTabsComponent,
+    jqxSplitterComponent,
+    jqxComboBoxComponent,
+    jqxButtonComponent,
+    jqxTooltipComponent,
+    jqxWindowComponent,
+    jqxGridComponent,
+    jqxRibbonComponent,
+    jqxLoaderComponent,
+    jqxInputComponent,
+    jqxDropDownListComponent,
+    jqxNumberInputComponent,
+    jqxValidatorComponent,
+    jqxCheckBoxComponent,
+    jqxPasswordInputComponent,
+    jqxListBoxComponent,
+    jqxPanelComponent,
+    jqxToggleButtonComponent
   ],
 
   providers: [
@@ -161,8 +160,6 @@ import {HttpRequestsComponent} from "./misc/httprequests/httprequests";
       multi: true
     }
   ],
-
-  entryComponents: [],
 
   exports: [
     MainComponent

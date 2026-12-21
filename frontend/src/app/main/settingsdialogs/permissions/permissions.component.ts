@@ -10,7 +10,7 @@ import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {ICONS} from "../../misc/messagebox/messagebox.component";
 
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-permissions',
   templateUrl: './permissions.component.html',
   styleUrls: ['./permissions.component.css']

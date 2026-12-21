@@ -28,7 +28,7 @@ const RELATIVE_PATH = 'relative-path';
 const IS_CHANGED = 'is-changed';
 const TRUE = true.toString();
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-storage-files-editor',
   templateUrl: './storage-files-editor.component.html',
   styleUrls: ['./storage-files-editor.component.css'],
@@ -619,7 +619,7 @@ export class StorageFilesEditorComponent implements AfterViewInit {
   loadFileFromStorage(data: any) {
     data.label = UtilsService.resolveFileName(data.relativePath);
 
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       // is tab already opened ?
       const tabInfo = this.resolveTabInfoByRelativePath(data.relativePath);
       if (tabInfo !== undefined && tabInfo.index >= 0) {
@@ -730,7 +730,7 @@ export class StorageFilesEditorComponent implements AfterViewInit {
   }
 
   closeTabInner(idSeqNr: number) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       const relativePath = this.getTabContentAttr(idSeqNr, RELATIVE_PATH);
 
       if (!this.isTabChanged(idSeqNr)) {

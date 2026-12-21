@@ -1,7 +1,7 @@
 import {AfterViewInit, Component, ViewChild} from '@angular/core';
 import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-main-menu',
   templateUrl: './main-menu.component.html',
   styleUrls: ['./main-menu.component.css']

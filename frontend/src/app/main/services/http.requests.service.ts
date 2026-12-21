@@ -1,7 +1,6 @@
 import {Injectable} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
 import {UtilsService} from "./utils.service";
-import 'rxjs/add/operator/map';
 
 @Injectable()
 export class HttpRequestService {

@@ -2,7 +2,7 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {jqxWindowComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxwindow";
 import {jqxButtonComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxbuttons";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-diffsconfirmbox',
   templateUrl: './diffsconfirmbox.component.html',
   styleUrls: ['./diffsconfirmbox.component.css']

@@ -3,7 +3,7 @@ import {GlobalComponentsService} from '../../services/global-components.service'
 import {MESSAGE_TYPE, MessageService} from '../../services/message.service';
 import {ThemeService} from '../../services/theme.service';
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-tab-switcher',
   templateUrl: './tab-switcher.component.html',
   styleUrls: ['./tab-switcher.component.css']

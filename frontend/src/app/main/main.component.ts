@@ -17,7 +17,7 @@ const F7_KEY = 118;
 const F8_KEY = 119;
 const F9_KEY = 120;
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-main',
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.css']

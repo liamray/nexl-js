@@ -9,7 +9,7 @@ import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {ICONS} from "../../misc/messagebox/messagebox.component";
 
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-change-password',
   templateUrl: './changepassword.component.html',
   styleUrls: ['./changepassword.component.css']

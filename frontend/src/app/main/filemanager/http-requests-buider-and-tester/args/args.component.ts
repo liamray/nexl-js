@@ -5,7 +5,7 @@ import {ARGS_WINDOW, LocalStorageService} from "../../../services/localstorage.s
 import * as $ from 'jquery';
 import {MESSAGE_TYPE, MessageService} from "../../../services/message.service";
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-args-window',
   templateUrl: './args.component.html',
   styleUrls: ['./args.component.css'],

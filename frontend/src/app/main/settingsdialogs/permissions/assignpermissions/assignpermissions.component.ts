@@ -1,7 +1,7 @@
 import {AfterViewInit, Component} from '@angular/core';
 import {jqxGridComponent} from 'jqwidgets-scripts/jqwidgets-ts/angular_jqxgrid';
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-assign-permissions',
   templateUrl: './assignpermissions.component.html',
   styleUrls: ['./assignpermissions.component.css']

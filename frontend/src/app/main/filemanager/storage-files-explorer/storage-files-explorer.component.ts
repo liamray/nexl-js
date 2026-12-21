@@ -13,7 +13,7 @@ import {FileActionsService} from "../../services/file-actions.service";
 const DIR_ICON = UI_CONSTANTS.DIR_ICON;
 const FILE_ICON = UI_CONSTANTS.FILE_ICON;
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-storage-files-explorer',
   templateUrl: './storage-files-explorer.component.html',
   styleUrls: ['./storage-files-explorer.component.css']

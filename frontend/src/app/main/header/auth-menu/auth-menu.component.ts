@@ -1,13 +1,13 @@
 import {AfterViewInit, Component, ViewChild} from '@angular/core';
 import {jqxMenuComponent} from 'jqwidgets-scripts/jqwidgets-ts/angular_jqxmenu';
-import {Subscription} from 'rxjs/Subscription';
+import {Subscription} from 'rxjs';
 import {MESSAGE_TYPE, MessageService} from "../../services/message.service";
 import {AuthService} from "../../services/auth.service";
 import {GlobalComponentsService} from "../../services/global-components.service";
 import {ICONS} from "../../misc/messagebox/messagebox.component";
 import {Theme, ThemeService} from "../../services/theme.service";
 
-@Component({
+@Component({standalone: false, 
   selector: '.app-auth-menu',
   templateUrl: './auth-menu.component.html',
   styleUrls: ['./auth-menu.component.css']

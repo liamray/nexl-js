@@ -10,7 +10,7 @@ import * as Diff from 'diff';
 const VERSIONING_BASE = '/nexl/versioning';
 const LOAD_FILE_URL = '/nexl/storage/load-file-from-storage';
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-version-history',
   templateUrl: './version-history.component.html',
   styleUrls: ['./version-history.component.css']

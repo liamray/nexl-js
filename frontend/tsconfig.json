@@ -1,46 +1,31 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "outDir": "./dist/out-tsc",
-    "sourceMap": true,
-    "declaration": false,
-    "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
+    "noImplicitOverride": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "noImplicitReturns": false,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": false,
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "strict": false,
     "experimentalDecorators": true,
-    "target": "es5",
-    "typeRoots": [
-      "node_modules/@types"
-    ],
-    "lib": [
-      "es2017",
-      "dom"
-    ]
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
   },
-  "include": [
-    "src/**/*"
-  ],
-  "files": [
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxmenu",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxtree",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxexpander",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxtabs",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxsplitter",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxcombobox",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxbuttons",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxwindow",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxtooltip",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxgrid",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxribbon",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxloader",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxinput",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxdropdownlist",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxnumberinput",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxvalidator",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxcheckbox",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxpasswordinput",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxpanel",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxtogglebutton",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxlistbox",
-    "node_modules/jqwidgets-scripts/jqwidgets-ts/angular_jqxnavigationbar"
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
   ]
 }

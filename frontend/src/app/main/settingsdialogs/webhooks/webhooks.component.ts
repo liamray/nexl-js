@@ -9,7 +9,7 @@ import {ICONS} from "../../misc/messagebox/messagebox.component";
 import {UtilsService} from "../../services/utils.service";
 
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-webhooks',
   templateUrl: './webhooks.component.html',
   styleUrls: ['./webhooks.component.css']

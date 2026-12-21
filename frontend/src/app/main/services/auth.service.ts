@@ -1,6 +1,5 @@
 import {Injectable} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
-import 'rxjs/add/operator/map';
 import {MESSAGE_TYPE, MessageService} from "./message.service";
 import {GlobalComponentsService} from "./global-components.service";
 import {ICONS} from "../misc/messagebox/messagebox.component";
@@ -54,9 +53,7 @@ export class AuthService {
       responseType: 'text'
     };
 
-    return this.httpClient.post<any>(REST_URLS.USERS.URLS.LOGIN, params, opts).map(response => {
-      return response;
-    });
+    return this.httpClient.post<any>(REST_URLS.USERS.URLS.LOGIN, params, opts);
   }
 
   register(username, password, token) {

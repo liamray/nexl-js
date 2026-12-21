@@ -8,7 +8,7 @@ import {jqxGridComponent} from "jqwidgets-scripts/jqwidgets-ts/angular_jqxgrid";
 import {ICONS} from "../../misc/messagebox/messagebox.component";
 
 
-@Component({
+@Component({standalone: false, 
   selector: 'app-users',
   templateUrl: './users.component.html',
   styleUrls: ['./users.component.css']
