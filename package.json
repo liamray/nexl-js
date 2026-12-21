@@ -72,17 +72,13 @@
     "ldapjs-no-python": "^1.0.3",
     "matcher": "^7.0.0",
     "nexl-engine": "file:./nexl-engine",
-    "os-homedir": "^1.0.2",
-    "path": "^0.12.7",
     "print-message": "^3.0.1",
     "serve-favicon": "^2.5.1",
-    "url": "^0.11.0",
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "assert": "^1.4.1",
-    "deep-equal": "^1.0.1",
-    "recursive-readdir": "^2.2.2",
+    "deep-equal": "^2.2.3",
+    "recursive-readdir": "^2.2.3",
     "unzipper": "^0.12.5"
   }
 }
